@@ -1,0 +1,17 @@
+{
+  "_comment": "Copy to ~/.config/chrome-tab-cleaner/config.json and edit. Each list EXTENDS the built-in defaults; nothing here is required. This keeps your personal / company / regional hosts out of the shipped code.",
+  "browser": "Google Chrome",
+  "work_hosts": [
+    "grafana.mycorp.com",
+    "jira.mycorp.com",
+    "linear.app",
+    "notion.so"
+  ],
+  "work_host_suffixes": [
+    ".mycorp.internal"
+  ],
+  "social_hosts": [
+    "mastodon.social",
+    "bsky.app"
+  ]
+}

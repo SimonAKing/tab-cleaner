@@ -41,22 +41,32 @@ MCP_PROFILE_HINT = "chrome-devtools-mcp/chrome-profile"
 
 DEFAULT_BROWSER = "Google Chrome"
 
-# Real work dashboards — always kept, even in aggressive mode.
+# Widely-recognized developer / cloud dashboards, kept even in aggressive mode.
+# These are deliberately generic defaults — add your own (incl. regional or
+# company-internal) hosts via the config file, not here. See config.example.json.
 WORK_HOSTS = {
-    "vercel.com", "sentry.io", "supabase.com", "fly.io", "braintrust.dev",
-    "dash.cloudflare.com", "cloudflare.com", "feishu.cn", "appstoreconnect.apple.com",
-    "developer.apple.com", "openrouter.ai", "posthog.com", "langfuse.com",
-    "console.upstash.com", "console.cloud.google.com", "admob.google.com",
-    "platform.openai.com", "platform.claude.com", "code.claude.com", "claude.ai",
-    "claude.com", "anthropic.com", "openai.com",
+    # deploy / hosting
+    "vercel.com", "netlify.com", "render.com", "railway.app", "fly.io",
+    # cloud consoles
+    "console.cloud.google.com", "console.aws.amazon.com", "portal.azure.com",
+    "dash.cloudflare.com", "cloudflare.com",
+    # data / backend
+    "supabase.com", "planetscale.com", "console.upstash.com",
+    # observability
+    "sentry.io", "posthog.com",
+    # app stores
+    "appstoreconnect.apple.com", "developer.apple.com", "play.google.com",
+    # AI platforms
+    "platform.openai.com", "console.anthropic.com", "platform.claude.com",
+    "claude.ai", "openrouter.ai",
 }
-WORK_HOST_SUFFIXES = {".sentry.io", ".feishu.cn", ".cloud.langfuse.com"}
+WORK_HOST_SUFFIXES = {".sentry.io"}
 
+# Globally-recognized social / feed sites. Add regional ones via config.
 SOCIAL_HOSTS = {
-    "youtube.com", "studio.youtube.com", "xiaohongshu.com", "creator.xiaohongshu.com",
-    "reddit.com", "discord.com", "tiktok.com", "instagram.com", "threads.com",
-    "v2ex.com", "linux.do", "zhuanlan.zhihu.com", "zhihu.com", "xiaoyuzhoufm.com",
-    "news.ycombinator.com",
+    "youtube.com", "studio.youtube.com", "reddit.com", "discord.com",
+    "tiktok.com", "instagram.com", "threads.com", "facebook.com",
+    "twitch.tv", "news.ycombinator.com",
 }
 
 # Hosts that serve search-result pages (host -> path prefix that means "a search").

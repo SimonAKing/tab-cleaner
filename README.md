@@ -138,15 +138,21 @@ chrome-tabs --browser "Brave Browser" analyze
 
 ## Configure
 
-Drop a `~/.config/chrome-tab-cleaner/config.json` to extend the built-in
-allow-lists without editing code:
+The shipped allow-lists are intentionally **generic** (mainstream dev dashboards
+and global social sites). Your personal, company-internal, or regional hosts
+belong in **your own** config — not in the code — so the engine stays neutral and
+your setup stays private.
+
+Copy [`config.example.json`](config.example.json) to
+`~/.config/chrome-tab-cleaner/config.json` and edit. Each list **extends** the
+built-in defaults:
 
 ```json
 {
   "browser": "Google Chrome",
-  "work_hosts": ["grafana.mycorp.com", "jira.mycorp.com"],
+  "work_hosts": ["grafana.mycorp.com", "jira.mycorp.com", "linear.app"],
   "work_host_suffixes": [".mycorp.internal"],
-  "social_hosts": ["mastodon.social"]
+  "social_hosts": ["mastodon.social", "bsky.app", "xiaohongshu.com"]
 }
 ```
 
