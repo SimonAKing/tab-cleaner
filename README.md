@@ -68,7 +68,7 @@ just talk to your agent (see [Usage](#usage)).
 ### Claude Code
 
 ```
-/plugin marketplace add ~/path/to/tab-cleaner
+/plugin marketplace add SimonAKing/tab-cleaner
 /plugin install chrome-tab-cleaner@chrome-tab-cleaner
 ```
 
@@ -77,12 +77,15 @@ just talk to your agent (see [Usage](#usage)).
 Codex reads the same plugin format:
 
 ```
-codex plugin marketplace add ~/path/to/tab-cleaner
+codex plugin marketplace add SimonAKing/tab-cleaner
 codex plugin install chrome-tab-cleaner@chrome-tab-cleaner
 ```
 
 Once installed in either agent, just say *"my browser has too many tabs, clean it
 up"* (auto-triggers the skill) or run `/clean-tabs`.
+
+> Prefer a local checkout? Clone the repo and use its path instead of the
+> `SimonAKing/tab-cleaner` shorthand, e.g. `/plugin marketplace add ~/code/tab-cleaner`.
 
 ### Standalone CLI (optional)
 
