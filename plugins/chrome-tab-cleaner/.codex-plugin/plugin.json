@@ -1,0 +1,24 @@
+{
+  "name": "chrome-tab-cleaner",
+  "version": "0.1.0",
+  "description": "Analyze and clean up Chromium-browser tabs on macOS. Classifies every open tab (blank pages, search residue, duplicates, social feeds, dev servers, work dashboards) and closes selected tiers after you confirm. Reversible with Cmd+Shift+T.",
+  "author": {
+    "name": "SimonAKing",
+    "url": "https://github.com/SimonAKing"
+  },
+  "homepage": "https://github.com/SimonAKing/tab-cleaner",
+  "repository": "https://github.com/SimonAKing/tab-cleaner",
+  "license": "MIT",
+  "keywords": ["chrome", "tabs", "cleanup", "macos", "productivity", "applescript"],
+  "skills": "./skills/",
+  "commands": "./commands/",
+  "interface": {
+    "displayName": "Chrome Tab Cleaner",
+    "shortDescription": "Triage and close junk browser tabs",
+    "longDescription": "Enumerates every tab in your real Chromium-based browser, classifies them, and closes the junk (blank pages, search residue, duplicates, social feeds, surplus dev servers) after you confirm — keeping your work dashboards. Closing is reversible with Cmd+Shift+T and never touches history.",
+    "developerName": "SimonAKing",
+    "category": "Productivity",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": ["My browser has too many tabs — analyze them and clean up the junk"]
+  }
+}

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Standalone launcher for the chrome-tab-cleaner engine.
+# Resolves through symlinks so it works when linked onto $PATH.
+set -euo pipefail
+
+src="${BASH_SOURCE[0]}"
+while [ -h "$src" ]; do
+  dir="$(cd -P "$(dirname "$src")" && pwd)"
+  src="$(readlink "$src")"
+  [[ $src != /* ]] && src="$dir/$src"
+done
+here="$(cd -P "$(dirname "$src")" && pwd)"
+
+exec python3 "$here/../plugins/chrome-tab-cleaner/scripts/chrome_tabs.py" "$@"

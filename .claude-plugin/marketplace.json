@@ -1,0 +1,28 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "chrome-tab-cleaner",
+  "owner": {
+    "name": "SimonAKing",
+    "url": "https://github.com/SimonAKing"
+  },
+  "metadata": {
+    "description": "Marketplace for the chrome-tab-cleaner plugin (Claude Code & Codex).",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "chrome-tab-cleaner",
+      "source": "./plugins/chrome-tab-cleaner",
+      "description": "Analyze and clean up Chromium-browser tabs on macOS (analyze -> confirm -> close).",
+      "author": {
+        "name": "SimonAKing",
+        "url": "https://github.com/SimonAKing"
+      },
+      "homepage": "https://github.com/SimonAKing/tab-cleaner",
+      "repository": "https://github.com/SimonAKing/tab-cleaner",
+      "license": "MIT",
+      "category": "productivity",
+      "keywords": ["chrome", "tabs", "cleanup", "macos", "productivity", "applescript"]
+    }
+  ]
+}

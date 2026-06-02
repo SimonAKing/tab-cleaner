@@ -1,0 +1,137 @@
+# chrome-tab-cleaner
+
+Analyze and clean up your **Chromium browser's tabs** on macOS — from a Claude
+Code / Codex agent, or straight from the terminal.
+
+It enumerates every tab in your *real* browser (Chrome, Brave, Edge, Chromium),
+classifies each one, and closes the categories you pick — **only after you
+confirm the count**. Closed tabs are recoverable with `Cmd+Shift+T`, and browsing
+history is never touched.
+
+> Built after finding **1,837 tabs** in a single window. It happens.
+
+## Why
+
+One Python file (`chrome_tabs.py`, stdlib only) is the whole engine. Everything
+else is a thin adapter:
+
+```
+                ┌─────────────── chrome_tabs.py (engine) ───────────────┐
+   Claude Code ─┤  AppleScript → enumerate → classify → close (confirm) ├─ Codex
+                └───────────────────────────┬───────────────────────────┘
+                                    bin/chrome-tabs (CLI)
+```
+
+Agent-agnostic core, one skill + one command shared by both agents, plus a
+standalone CLI. No daemon, no extension, no dependencies.
+
+## What it does
+
+`analyze` gives a category breakdown of every open tab:
+
+```
+Total tabs: 1844
+
+ count  category
+--------------------------------------------
+   117  Blank new-tab pages
+   179  Search-result pages
+    17  Translate pages
+   336  Exact-duplicate URLs
+    93  X / Twitter
+   124  Product Hunt
+    46  WeChat articles
+    71  Social / video / forums
+    55  Localhost dev servers
+   199  GitHub
+   485  Other / docs / tools
+   122  Work dashboards (kept)
+--------------------------------------------
+suggested: junk=649  junk+browsing=1038  kept(work)=122
+```
+
+`close` removes tabs by **tier**:
+
+| Tier | Closes | Risk |
+| --- | --- | --- |
+| `junk` | blank pages, search residue, translate pages, exact duplicates | none |
+| `browsing` | + X, Product Hunt, WeChat, social/video, surplus localhost | low |
+| `aggressive` | everything **except** your work-dashboard allow-list | review first |
+
+Closing is **dry-run by default**; add `--execute` to apply.
+
+## Install
+
+### Standalone CLI
+
+```bash
+git clone https://github.com/SimonAKing/tab-cleaner
+cd tab-cleaner
+./install.sh                 # symlinks `chrome-tabs` into ~/.local/bin
+chrome-tabs analyze
+```
+
+### Claude Code
+
+```
+/plugin marketplace add ~/path/to/tab-cleaner
+/plugin install chrome-tab-cleaner@chrome-tab-cleaner
+```
+
+### Codex CLI
+
+Codex reads the same plugin format:
+
+```
+codex plugin marketplace add ~/path/to/tab-cleaner
+codex plugin install chrome-tab-cleaner@chrome-tab-cleaner
+```
+
+Once installed in either agent, just say *"my browser has too many tabs, clean it
+up"* (auto-triggers the skill) or run `/clean-tabs`.
+
+## Usage
+
+```bash
+chrome-tabs analyze                          # breakdown table
+chrome-tabs analyze --json                   # machine-readable
+chrome-tabs list                             # every tab as JSON
+chrome-tabs close --tier junk                # preview (dry-run)
+chrome-tabs close --tier junk --execute      # apply
+chrome-tabs close --tier junk --tier browsing --execute
+chrome-tabs close --tier aggressive          # preview the big sweep
+chrome-tabs --browser "Brave Browser" analyze
+```
+
+## Configure
+
+Drop a `~/.config/chrome-tab-cleaner/config.json` to extend the built-in
+allow-lists without editing code:
+
+```json
+{
+  "browser": "Google Chrome",
+  "work_hosts": ["grafana.mycorp.com", "jira.mycorp.com"],
+  "work_host_suffixes": [".mycorp.internal"],
+  "social_hosts": ["mastodon.social"]
+}
+```
+
+## How it works
+
+- Talks to the browser through macOS `osascript` (AppleScript). Any Chromium app
+  exposes the same scripting dictionary, so `--browser` covers Chrome/Brave/Edge/
+  Chromium.
+- Decodes URLs wrapped by tab-suspender extensions before classifying.
+- Closes highest tab index first per window so indices don't shift mid-sweep.
+- Detects the `chrome-devtools-mcp` automation browser (which can hijack
+  AppleScript) and warns you to stop that disposable instance first.
+
+## Caveats
+
+- **macOS only** (AppleScript). Arc is not supported (different scripting model).
+- You may get a one-time macOS Automation permission prompt for your terminal/agent.
+
+## License
+
+[MIT](LICENSE) © SimonAKing
