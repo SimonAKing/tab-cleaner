@@ -62,14 +62,8 @@ Closing is **dry-run by default**; add `--execute` to apply.
 
 ## Install
 
-### Standalone CLI
-
-```bash
-git clone https://github.com/SimonAKing/tab-cleaner
-cd tab-cleaner
-./install.sh                 # symlinks `chrome-tabs` into ~/.local/bin
-chrome-tabs analyze
-```
+The primary way to use this is as an **agent plugin** — install it once, then
+just talk to your agent (see [Usage](#usage)).
 
 ### Claude Code
 
@@ -90,7 +84,43 @@ codex plugin install chrome-tab-cleaner@chrome-tab-cleaner
 Once installed in either agent, just say *"my browser has too many tabs, clean it
 up"* (auto-triggers the skill) or run `/clean-tabs`.
 
+### Standalone CLI (optional)
+
+If you also want to drive it from the terminal without an agent:
+
+```bash
+git clone https://github.com/SimonAKing/tab-cleaner
+cd tab-cleaner
+./install.sh                 # symlinks `chrome-tabs` into ~/.local/bin
+chrome-tabs analyze
+```
+
 ## Usage
+
+You don't memorize flags — **you just talk to your agent.** Once the plugin is
+installed in Claude Code or Codex, say what you want in plain language. The agent
+analyzes your tabs, shows you a breakdown, and closes anything **only after you
+confirm**:
+
+> "My Chrome has way too many tabs — clean it up"
+>
+> "Close the junk tabs"
+>
+> "Just close the duplicates and blank new-tab pages"
+>
+> "Close everything except my work dashboards"
+>
+> "Give me a breakdown of what's open right now"
+
+Or run the slash command `/clean-tabs`.
+
+That's the intended experience. The agent decides which engine commands to run,
+always previews the count, and asks before closing.
+
+### CLI (advanced / scripting / no agent)
+
+Under the hood it's a plain, dependency-free CLI you can also drive directly —
+handy for scripts or if you don't use an agent:
 
 ```bash
 chrome-tabs analyze                          # breakdown table
